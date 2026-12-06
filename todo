@@ -17,3 +17,15 @@ record contents:
     SOURCE
     MESSAGE (r)
     {extension fields}
+
+Example Log:
+
+@LEDGER 1 //only at start of file as header
+
+@RECORD
+    TIME: {timestamp}
+    TYPE: {type}
+    LEVEL: {level}
+    CATEGORY: {category}
+    MESSAGE: {message}
+@END
