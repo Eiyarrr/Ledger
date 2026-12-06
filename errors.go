@@ -21,4 +21,6 @@ var (
 	// errUnknownSeverity indicates that there was an issue internally when converting severity to a string.
 	// This error is currently unreachable through normal API usage.
 	errUnknownSeverity = errors.New("unknown severity when converting to string")
+
+	ErrInvalidType = errors.New("invalid record type")
 )

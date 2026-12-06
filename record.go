@@ -54,12 +54,16 @@ func (ledger *Ledger) Record(data RecordData) error {
 		return nil
 	}
 
+	if !data.Type.IsValid() {
+		return ErrInvalidType
+	}
+
+	timestamp := data.Time.Format(time.RFC3339)
+
 	severityString := data.Severity.String()
 	if severityString == "" {
 		return errUnknownSeverity
 	}
-
-	timestamp := data.Time.Format(time.RFC3339)
 
 	record := fmt.Sprintf("@RECORD\n\tTIME: %v\n\tSEVERITY: %s\n\tMESSAGE: %q\n@END", timestamp, severityString, data.Message)
 
