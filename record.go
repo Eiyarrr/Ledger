@@ -60,12 +60,23 @@ func (ledger *Ledger) Record(data RecordData) error {
 
 	timestamp := data.Time.Format(time.RFC3339)
 
+	recordType := data.Type.String()
+
 	severityString := data.Severity.String()
 	if severityString == "" {
 		return errUnknownSeverity
 	}
 
-	record := fmt.Sprintf("@RECORD\n\tTIME: %v\n\tSEVERITY: %s\n\tMESSAGE: %q\n@END", timestamp, severityString, data.Message)
+	record := fmt.Sprintf(`
+	@RECORD\n
+	\tTIME: %v\n
+	\tTYPE: %s\n
+	\tCATEGORY: %s\n
+	\tSEVERITY: %s\n
+	\tSOURCE: %s\n
+	\tMESSAGE: %q\n
+	@END`,
+	timestamp, recordType, data.Category, severityString, data.Source, data.Message)
 
 	bytesWritten, err := ledger.writer.Write([]byte(record))
 	if err != nil {
