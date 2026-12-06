@@ -68,13 +68,13 @@ func (ledger *Ledger) Record(data RecordData) error {
 	}
 
 	record := fmt.Sprintf(`
-	@RECORD\n
-	\tTIME: %v\n
-	\tTYPE: %s\n
-	\tCATEGORY: %s\n
-	\tSEVERITY: %s\n
-	\tSOURCE: %s\n
-	\tMESSAGE: %q\n
+	@RECORD
+		TIME: %v
+		TYPE: %s
+		CATEGORY: %s
+		SEVERITY: %s
+		SOURCE: %s
+		MESSAGE: %q
 	@END`,
 	timestamp, recordType, data.Category, severityString, data.Source, data.Message)
 
