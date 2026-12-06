@@ -8,7 +8,7 @@ import (
 type RecordData struct {
 	Time     time.Time
 	Type     RecordType
-	Severity    Severity
+	Severity Severity
 	Category Category
 	Source   string
 	Message  string
