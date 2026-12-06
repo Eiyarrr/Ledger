@@ -12,7 +12,7 @@ actual log structuring:
 record contents:
     TIME (r)
     TYPE (r, OPERATIONAL/APPLICATION)
-    LEVEL (r for operational)
+    LEVEL (r)
     CATEGORY (r for app, p for op)
     SOURCE
     MESSAGE (r)

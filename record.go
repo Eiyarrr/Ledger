@@ -8,7 +8,7 @@ import (
 type RecordData struct {
 	Time     time.Time
 	Type     RecordType
-	Level    *Severity
+	Level    Severity
 	Category Category
 	Source   string
 	Message  string
@@ -50,7 +50,7 @@ func (ledger *Ledger) Record(data RecordData) error {
 		return ErrInvalidSeverity
 	}
 
-	if *data.Level < ledger.minimumSeverity {
+	if data.Level < ledger.minimumSeverity {
 		return nil
 	}
 
