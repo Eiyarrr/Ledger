@@ -8,7 +8,7 @@ import (
 type RecordData struct {
 	Time     time.Time
 	Type     RecordType
-	Level    Severity
+	Severity    Severity
 	Category Category
 	Source   string
 	Message  string
@@ -46,26 +46,28 @@ It returns ErrInvalidSeverity if the severity is invalid, ErrShortWrite if the
 writer writes fewer bytes than requested, or the writer's error if writing fails.
 */
 func (ledger *Ledger) Record(data RecordData) error {
-	if !data.Level.IsValid() {
+	if !data.Severity.IsValid() {
 		return ErrInvalidSeverity
 	}
 
-	if data.Level < ledger.minimumSeverity {
+	if data.Severity < ledger.minimumSeverity {
 		return nil
 	}
 
-	severityString := data.Level.String()
+	severityString := data.Severity.String()
 	if severityString == "" {
 		return errUnknownSeverity
 	}
-	timestamp := data.Time.Format(time.RFC3339)
-	line := fmt.Sprintf("[%s] | [%s] | %s\n", timestamp, severityString, data.Message)
 
-	bytesWritten, err := ledger.writer.Write([]byte(line))
+	timestamp := data.Time.Format(time.RFC3339)
+
+	record := fmt.Sprintf("@RECORD\n\tTIME: %v\n\tSEVERITY: %s\n\tMESSAGE: %q\n@END", timestamp, severityString, data.Message)
+
+	bytesWritten, err := ledger.writer.Write([]byte(record))
 	if err != nil {
 		return err
 	}
-	if bytesWritten != len(line) {
+	if bytesWritten != len(record) {
 		return ErrShortWrite
 	}
 
