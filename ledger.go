@@ -5,9 +5,7 @@ Ledger provides a simple logging library.
 package ledger
 
 import (
-	"fmt"
 	"io"
-	"time"
 )
 
 /*
